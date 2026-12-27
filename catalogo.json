@@ -1,0 +1,114 @@
+[
+  {
+    "id": "tripa",
+    "name": "Taco de tripa",
+    "category": "Tacos",
+    "price": 20,
+    "detail": "Por pieza"
+  },
+  {
+    "id": "bistec",
+    "name": "Taco de bistec",
+    "category": "Tacos",
+    "price": 18,
+    "detail": "Por pieza"
+  },
+  {
+    "id": "chorizo",
+    "name": "Taco de chorizo",
+    "category": "Tacos",
+    "price": 18,
+    "detail": "Por pieza"
+  },
+  {
+    "id": "enchilada",
+    "name": "Taco de enchilada",
+    "category": "Tacos",
+    "price": 18,
+    "detail": "Por pieza"
+  },
+  {
+    "id": "pollo",
+    "name": "Taco de pollo",
+    "category": "Tacos",
+    "price": 18,
+    "detail": "Por pieza"
+  },
+  {
+    "id": "pepsi",
+    "name": "Pepsi",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "jarritos",
+    "name": "Jarritos",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "mirinda",
+    "name": "Mirinda",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "sangria",
+    "name": "Sangría",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "seven-up",
+    "name": "Seven Up",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "manzanita",
+    "name": "Manzanita",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "jumex-guayaba",
+    "name": "Jugo Jumex de guayaba",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "jumex-naranja",
+    "name": "Jugo Jumex de naranja",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Por unidad"
+  },
+  {
+    "id": "epura",
+    "name": "agua epura",
+    "category": "Bebidas",
+    "price": 15,
+    "detail": "½ litro"
+  },
+  {
+    "id": "jamaica-medio",
+    "name": "agua de sabor (jamaica)",
+    "category": "Bebidas",
+    "price": 15,
+    "detail": "½ litro"
+  },
+  {
+    "id": "jamaica-litro",
+    "name": "agua de sabor (jamaica)",
+    "category": "Bebidas",
+    "price": 30,
+    "detail": "1 litro"
+  }
+]
