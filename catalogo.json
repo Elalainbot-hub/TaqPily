@@ -4,35 +4,40 @@
     "name": "Taco de tripa",
     "category": "Tacos",
     "price": 20,
-    "detail": "Por pieza"
+    "detail": "Por pieza",
+    "foto": "assets/tripa.webp"
   },
   {
     "id": "bistec",
     "name": "Taco de bistec",
     "category": "Tacos",
     "price": 18,
-    "detail": "Por pieza"
+    "detail": "Por pieza",
+    "foto": "assets/bistec.webp"
   },
   {
     "id": "chorizo",
     "name": "Taco de chorizo",
     "category": "Tacos",
     "price": 18,
-    "detail": "Por pieza"
+    "detail": "Por pieza",
+    "foto": "assets/chorizo.webp"
   },
   {
     "id": "enchilada",
     "name": "Taco de enchilada",
     "category": "Tacos",
     "price": 18,
-    "detail": "Por pieza"
+    "detail": "Por pieza",
+    "foto": "assets/enchilada.webp"
   },
   {
     "id": "pollo",
     "name": "Taco de pollo",
     "category": "Tacos",
     "price": 18,
-    "detail": "Por pieza"
+    "detail": "Por pieza",
+    "foto": "assets/pollo.webp"
   },
   {
     "id": "pepsi",
@@ -46,7 +51,35 @@
     "name": "Jarritos de sabores",
     "category": "Bebidas",
     "price": 25,
-    "detail": "Por unidad"
+    "detail": "Por unidad",
+    "anterior": true
+  },
+  {
+    "id": "jarritos-tamarindo",
+    "name": "Jarritos",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Tamarindo",
+    "grupo": "jarritos",
+    "selector": "Sabor"
+  },
+  {
+    "id": "jarritos-mandarina",
+    "name": "Jarritos",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Mandarina",
+    "grupo": "jarritos",
+    "selector": "Sabor"
+  },
+  {
+    "id": "jarritos-ponche",
+    "name": "Jarritos",
+    "category": "Bebidas",
+    "price": 25,
+    "detail": "Ponche de frutas",
+    "grupo": "jarritos",
+    "selector": "Sabor"
   },
   {
     "id": "mirinda",
@@ -92,23 +125,27 @@
   },
   {
     "id": "epura",
-    "name": "agua epura",
+    "name": "Agua ePura",
     "category": "Bebidas",
     "price": 15,
     "detail": "½ litro"
   },
   {
     "id": "jamaica-medio",
-    "name": "agua de sabor (jamaica)",
+    "name": "Agua de sabor (jamaica)",
     "category": "Bebidas",
     "price": 15,
-    "detail": "½ litro"
+    "detail": "½ litro",
+    "grupo": "jamaica",
+    "selector": "Presentación"
   },
   {
     "id": "jamaica-litro",
-    "name": "agua de sabor (jamaica)",
+    "name": "Agua de sabor (jamaica)",
     "category": "Bebidas",
     "price": 30,
-    "detail": "1 litro"
+    "detail": "1 litro",
+    "grupo": "jamaica",
+    "selector": "Presentación"
   }
 ]

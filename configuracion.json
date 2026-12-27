@@ -1,4 +1,14 @@
 {
   "whatsapp": "529531226125",
-  "googleMaps": "https://maps.app.goo.gl/FhoJnJn1VG6XpoPMA"
+  "googleMaps": "https://maps.app.goo.gl/FhoJnJn1VG6XpoPMA",
+  "horario": {
+    "zona": "America/Mexico_City",
+    "apertura": "18:00",
+    "cierre": "23:00"
+  },
+  "permitirFueraDeHorario": true,
+  "metodosPago": [
+    "Efectivo",
+    "Consultar transferencia (sujeta a confirmación)"
+  ]
 }

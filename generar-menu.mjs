@@ -28,8 +28,9 @@ for (const p of products) {
 }
 function card(p) {
   const label = escape(p.name + ' · ' + p.detail);
-  return `<article data-id="${p.id}" data-price="${p.price}" data-category="${p.category}">
-    <div><h3>${escape(p.name)}</h3><small>${escape(p.detail)}</small></div>
+  const photo = p.foto ? `<img class="thumbnail" src="${escape(p.foto)}" alt="" width="72" height="54" loading="lazy">` : '';
+  return `<article${p.anterior ? ' hidden' : ''} data-id="${p.id}" data-price="${p.price}" data-category="${p.category}">
+    <div>${photo}<h3>${escape(p.name)}</h3><small>${escape(p.detail)}</small></div>
     <strong>$${p.price}</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: ${label}" data-step="-1">−</button>
@@ -38,18 +39,45 @@ function card(p) {
     </div>
   </article>`;
 }
+function categoryCards(category) {
+  const cards = [];
+  const grouped = new Set();
+  for (const p of products.filter(product => product.category === category)) {
+    if (!p.grupo) {
+      cards.push(card(p));
+      continue;
+    }
+    if (grouped.has(p.grupo)) continue;
+    grouped.add(p.grupo);
+    const variants = products.filter(product => product.grupo === p.grupo && product.category === category);
+    const options = variants.map(v => `<option value="${v.id}">${escape(v.detail)}</option>`).join('');
+    cards.push(`<div class="variants"><label hidden>${escape(p.selector)} · ${escape(p.name)}
+      <select>${options}</select></label>${variants.map(card).join('\n')}</div>`);
+  }
+  return cards.join('\n');
+}
 const sections = ['Tacos','Bebidas'].map(category => {
   const note = category === 'Tacos'
-    ? 'Servicio a domicilio con costo adicional por confirmar'
+    ? 'Servicio a domicilio con costo adicional por confirmar. Fotos ilustrativas.'
     : 'Compartidas entre todas las órdenes.';
-  return `<section><h2>${category}</h2><p>${note}</p><div class="products">
-    ${products.filter(p => p.category === category).map(card).join('\n')}
+  const editor = category === 'Tacos' ? `<div class="editor" id="editor" hidden>
+      <label>Editando <select id="active-order"></select></label>
+      <button id="create">+ Agregar otra orden (para otra persona)</button>
+      <button id="remove">Eliminar orden</button>
+    </div>` : '';
+  return `<section id="${category.toLowerCase()}"><h2>${category}</h2><p>${note}</p>${editor}<div class="products">
+    ${categoryCards(category)}
   </div></section>`;
 });
 const maps = mapsLink(config.googleMaps);
 const icon = '<span aria-hidden="true">📍</span>';
+const schedule = config.horario;
+const formatTime = time => new Intl.DateTimeFormat('es-MX', {
+  hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC'
+}).format(new Date('2000-01-01T' + time + ':00Z'));
 const contact = [
-  `<a id="phone" href="https://wa.me/${config.whatsapp}">WhatsApp · ${config.whatsapp.slice(-10)}</a>`,
+  `<span id="schedule" data-zone="${escape(schedule.zona)}" data-start="${schedule.apertura}" data-end="${schedule.cierre}" data-after-hours="${config.permitirFueraDeHorario}">Lun–dom · ${formatTime(schedule.apertura)}–${formatTime(schedule.cierre)}</span>`,
+  `<a id="phone" href="https://wa.me/${config.whatsapp}">WhatsApp · ${config.whatsapp.slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}</a>`,
   maps ? `<a href="${escape(maps)}">${icon} Cómo llegar</a>` : `<button disabled>${icon} Cómo llegar</button>`
 ];
 let html = read('index.html');
@@ -59,4 +87,7 @@ for (const [marker, contents] of [['catalogo', sections], ['contacto', contact]]
   if (!html.includes(start) || !html.includes(end)) throw Error('Falta marcador: ' + marker);
   html = html.replace(new RegExp(start + '[\\s\\S]*?' + end), () => [start, ...contents, end].join('\n'));
 }
+const payments = config.metodosPago.map(method => `<option>${escape(method)}</option>`).join('');
+html = html.replace(/(<select id="payment">)[\s\S]*?(<\/select>)/, (_, start, end) =>
+  start + '<option value="">Por confirmar</option>' + payments + end);
 fs.writeFileSync(new URL('index.html', import.meta.url), html);

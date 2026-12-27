@@ -1,22 +1,23 @@
 # Taquería Pily
 
-Sitio estático en español. Abre `index.html` en el navegador o utiliza la vista previa de VS Code. El menú también puede consultarse con JavaScript desactivado.
+Abre `index.html` en el navegador o con la vista previa de VS Code. El catálogo es estático; el carrito utiliza JavaScript.
 
-## Actualizar el contenido
+## Mantenimiento
 
-- Edita los productos y precios en `catalogo.json`. Conserva los identificadores al ajustar precios o nombres para que los carritos guardados sigan reconociendo los productos.
-- Edita el teléfono internacional y la URL exacta de Google Maps en `configuracion.json`. El valor vacío de `googleMaps` mantiene «Cómo llegar» deshabilitado. Usa un enlace HTTPS de Google Maps o maps.app.goo.gl.
-- Después de editar cualquiera de esos archivos, ejecuta `node generar-menu.mjs` (Node 22) y revisa también el cambio de `index.html`. El navegador lee los datos del HTML generado. No requiere Node durante la operación.
-- Edita el horario, la dirección y la historia directamente en `index.html`, fuera de los bloques generados. El logotipo y la foto ilustrativa están en `assets/`.
+Edita `catalogo.json` para cambiar nombres, precios y variantes. Conserva los identificadores usados en carritos anteriores. Las presentaciones y sabores comparten grupo y selector, con un ID y precio por variante. La ficha anterior de Jarritos se conserva oculta para recuperar cantidades sin asignar un sabor por suposición.
+
+En `configuracion.json` se mantienen el teléfono, Maps, los métodos de pago y el horario diario del establecimiento. Se usa America/Mexico_City para indicar la apertura. Fuera de horario se puede pedir para atención posterior. Efectivo está disponible en ambas modalidades y la transferencia se consulta.
+
+Después de editar esos archivos ejecuta `node generar-menu.mjs` con Node 22. Revisa el HTML generado junto con los cambios de datos. Edita el domicilio y la historia fuera de los bloques generados.
 
 ## Pedidos
 
-El selector indica qué orden recibe los tacos. Cada orden admite cantidades y sabores independientes. Las bebidas pertenecen al pedido completo. Al eliminar una orden con tacos se pide confirmación; si era la última, se deja una Orden 1 vacía. Las órdenes restantes se numeran según su posición.
+Cada persona tiene su orden de tacos. Las bebidas se comparten. El resumen permite modificar cantidades, quitar productos y vaciar el pedido previa confirmación. Cualquier pedido con al menos un producto puede continuar.
 
-La barra muestra tacos y subtotal en pesos. «Ordenar» abre el resumen. Cualquier pedido con al menos un producto puede continuar en WhatsApp, incluso si contiene únicamente bebidas. El mensaje separa las órdenes de tacos y las bebidas compartidas, y omite las órdenes vacías. El subtotal incluye solo los productos. El servicio a domicilio tiene un costo adicional que la taquería confirma por WhatsApp. El cliente completa su nombre, dirección y referencia directamente en el mensaje.
+El cliente completa nombre y modalidad. En entrega a domicilio se requiere dirección y el envío queda por confirmar. Para recoger se omiten dirección, referencias y envío. Las notas son opcionales. Los datos del formulario permanecen en memoria y se incorporan al mensaje al continuar a WhatsApp. localStorage guarda únicamente el carrito y la orden activa.
 
-El carrito se guarda en localStorage. Al encontrar el formato anterior, se recuperan los tacos en la primera orden y las bebidas en el pedido general. La copia antigua se conserva bajo su clave original. Si el catálogo ya no incluye una partida, se avisa al recuperar el carrito.
+Abrir WhatsApp conserva el pedido. El cliente puede volver a corregirlo o usar «Ya terminé mi pedido» y confirmar para vaciarlo.
 
-## Ramas propuestas
+## Imágenes
 
-`feat/pagina-taqueria` conserva la primera versión. Los cambios del carrito se preparan en `feat/ordenes-independientes`. Tras la aceptación del responsable, se podrá establecer `main` como rama estable y partir de ella para futuras ramas de funcionalidad.
+La portada y el logo WebP pesan 150 672 y 14 362 bytes. Las cinco imágenes ilustrativas del menú suman 59 804 bytes y se cargan de forma diferida. El total referenciado es 224 838 bytes, frente a 1 719 687 de las dos imágenes originales. Los originales se conservan en assets. Para usar fotos propias, reemplaza los archivos identificados en el campo foto de cada taco o cambia sus rutas y regenera el HTML.
