@@ -13,8 +13,7 @@ h2 { font-size: 2rem; color: var(--vino); }
 h3, p { margin: 0; }
 a { color: inherit; text-underline-offset: 3px; }
 button, select, input, textarea { color: inherit; font: inherit; }
-button, select, summary { cursor: pointer; }
-button { touch-action: manipulation; }
+button, select { cursor: pointer; touch-action: manipulation; }
 small { font-size: .88rem; color: var(--suave); }
 :focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
 [hidden] { display: none !important; }
@@ -87,6 +86,7 @@ footer small { display: block; margin-top: 12px; color: inherit; }
 @keyframes rise { from { transform: translateY(100%); } }
 
 /* Pedido */
+.send small { display: block; line-height: 1.3; }
 #customer :is(input, textarea, select) { scroll-margin-block: 80px 130px; }
 dialog { width: min(100%, 500px); max-height: 92dvh; padding: 0 18px; border: 0; border-radius: 18px; background: white; color: inherit; overscroll-behavior: contain; }
 dialog::backdrop { background: #260a0db3; }
@@ -97,6 +97,7 @@ dialog::backdrop { background: #260a0db3; }
 .review-row b { text-align: right; }
 .review-row .stepper { grid-area: auto; grid-column: 2; grid-row: 1; }
 .review-row .stepper button { width: 44px; height: 44px; }
+.order-note { display: grid; gap: 4px; padding-block: 8px 12px; font-size: .95rem; font-weight: 700; }
 #customer { display: grid; gap: 14px; padding-top: 12px; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
@@ -108,9 +109,8 @@ legend { padding: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
 .choices :focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
 #customer > label, #delivery-fields label { display: grid; gap: 4px; font-weight: 700; }
 #delivery-fields { display: grid; gap: 14px; }
-#customer :is(input:not([type=radio]), select, textarea) { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #a58f8b; border-radius: 10px; background: white; font-weight: 500; resize: vertical; }
+.order-note input, #customer :is(input:not([type=radio]), select, textarea) { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #a58f8b; border-radius: 10px; background: white; font-weight: 500; resize: vertical; }
 ::placeholder { color: #7d6b68; opacity: 1; }
-summary { padding-block: 9px; font-weight: 700; color: var(--vino); }
 .send { position: sticky; bottom: 0; margin-inline: -18px; padding: 10px 18px calc(14px + env(safe-area-inset-bottom)); background: white; border-top: 1px solid var(--linea); }
 .total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
 .total strong { font: 400 1.6rem "Lilita One", sans-serif; color: var(--vino); }

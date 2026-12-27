@@ -14,7 +14,9 @@ Después de editar esos archivos ejecuta `node generar-menu.mjs` con Node 22. Re
 
 Cada persona puede tener su orden de tacos. Con una sola orden no se muestran controles adicionales; «+ Otra orden, para otra persona» aparece después de agregar el primer taco y, desde la segunda, las órdenes se eligen con pestañas. Las bebidas se comparten. La barra inferior aparece con el primer producto. En el resumen se ajustan cantidades (restar hasta cero quita el producto) o se vacía el pedido previa confirmación.
 
-El cliente elige modalidad y escribe su nombre. En entrega a domicilio se requiere dirección y el envío queda por confirmar. Para recoger se omiten dirección, referencias y envío. La nota es opcional. Los datos del formulario permanecen en memoria y se incorporan al mensaje al continuar a WhatsApp. localStorage guarda únicamente el carrito y la orden activa.
+El cliente elige modalidad y escribe su nombre. En entrega a domicilio se requiere dirección y el envío queda por confirmar. Para recoger se omiten dirección, referencias y envío. Cada orden de tacos admite su propia nota opcional, que sale debajo de esa orden en el mensaje. Los datos del formulario permanecen en memoria y se incorporan al mensaje al continuar a WhatsApp. localStorage guarda únicamente el carrito, las notas de cada orden y la orden activa.
+
+La página muestra un total aproximado como referencia para el cliente. El mensaje no incluye importes, porque se puede editar antes de enviarlo: la taquería calcula el total con su lista de precios y lo confirma.
 
 Abrir WhatsApp conserva el pedido. El cliente puede volver a corregirlo o usar «Terminé, vaciar pedido» y confirmar.
 

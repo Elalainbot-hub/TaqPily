@@ -4,10 +4,11 @@ document.documentElement.classList.add('js');
 const byId = id => document.getElementById(id);
 const products = new Map();
 const price = value => '$' + value.toLocaleString('es-MX');
-const money = value => price(value) + ' MXN';
 const storageKey = 'taqueria-pily.carrito.v2';
 const oldKey = 'taqueria-pily.carrito.v1';
-const fresh = () => ({ orders: [{}], active: 0, drinks: {} });
+const noteLimit = 200;
+// notes[i] es la nota de orders[i].
+const fresh = () => ({ orders: [{}], notes: [''], active: 0, drinks: {} });
 
 for (const card of document.querySelectorAll('article[data-id]')) {
   const name = card.querySelector('h3').textContent;
@@ -61,6 +62,10 @@ function restore() {
         copy(items, order, true);
         return order;
       });
+      result.notes = result.orders.map((_, i) => {
+        const note = Array.isArray(data.notes) ? data.notes[i] : '';
+        return typeof note === 'string' ? note.slice(0, noteLimit) : '';
+      });
       copy(data.drinks, result.drinks, false);
       result.active = Number.isInteger(data.active) && data.orders[data.active] ? data.active : 0;
     }
@@ -87,6 +92,7 @@ function changeQuantity(id, delta, orderIndex = state.active) {
   if (qty < 0 || !Number.isSafeInteger(qty * product.price)) return;
   if (qty) items[id] = qty;
   else delete items[id];
+  if (product.taco && !Object.keys(items).length) state.notes[orderIndex] = '';
   update();
   byId('status').textContent = product.label + ': ' + qty;
 }
@@ -122,6 +128,7 @@ function focusActiveOrder() {
 }
 byId('create').onclick = byId('create-more').onclick = () => {
   state.orders.push({});
+  state.notes.push('');
   state.active = state.orders.length - 1;
   update();
   byId('tacos').scrollIntoView();
@@ -132,7 +139,8 @@ byId('remove').onclick = () => {
   if (Object.keys(state.orders[state.active]).length &&
       !window.confirm('¿Eliminar la Orden ' + (state.active + 1) + ' y sus tacos?')) return;
   state.orders.splice(state.active, 1);
-  if (!state.orders.length) state.orders.push({});
+  state.notes.splice(state.active, 1);
+  if (!state.orders.length) Object.assign(state, fresh());
   state.active = Math.min(state.active, state.orders.length - 1);
   update();
   focusActiveOrder();
@@ -188,6 +196,20 @@ function element(tag, text) {
   node.textContent = text;
   return node;
 }
+function noteField(index) {
+  const label = element('label', state.orders.length > 1 ? 'Nota para la Orden ' + (index + 1) : 'Nota para tus tacos');
+  label.className = 'order-note';
+  const input = document.createElement('input');
+  input.maxLength = noteLimit;
+  input.placeholder = 'Ej. sin cilantro, tortilla sencilla';
+  input.value = state.notes[index];
+  input.oninput = () => {
+    state.notes[index] = input.value;
+    save();
+  };
+  label.append(input);
+  return label;
+}
 function drawSummary({groups, subtotal}) {
   const lines = byId('lines');
   const previous = document.activeElement?.dataset.control;
@@ -213,6 +235,7 @@ function drawSummary({groups, subtotal}) {
       row.append(controls);
       lines.append(row);
     }
+    if (index !== null) lines.append(noteField(index));
   }
   if (previous) (lines.querySelector('[data-control="' + previous + '"]') || lines.querySelector('button') || byId('close')).focus();
   byId('summary-total').textContent = price(subtotal);
@@ -256,7 +279,7 @@ function updateMode() {
 for (const option of modes) option.onchange = updateMode;
 byId('customer').onsubmit = event => {
   event.preventDefault();
-  const {groups, tacos, subtotal} = summarize();
+  const {groups, tacos} = summarize();
   if (!groups.length || !updateHours()) return;
   const value = id => byId(id).value.trim();
   const delivery = modes.value === 'delivery';
@@ -276,17 +299,19 @@ byId('customer').onsubmit = event => {
       const label = product.taco ? product.label.replace(/^Taco\b/i, qty === 1 ? 'taco' : 'tacos') : product.label;
       message.push('- ' + qty + ' ' + label);
     }
+    const note = group.index === null ? '' : state.notes[group.index].trim();
+    if (note) message.push('*Nota:* ' + note);
     message.push('');
   }
-  message.push('*Total de tacos:* ' + tacos, '*Subtotal de productos:* ' + money(subtotal));
-  if (delivery) message.push('*Costo de envío:* Por confirmar.');
+  // El mensaje no lleva importes: el cliente podría editarlos. La taquería confirma el total.
+  message.push('*Total de tacos:* ' + tacos);
+  if (delivery) message.push('*COSTO DE ENVÍO NO INCLUIDO*');
   message.push('', '*Nombre:* ' + value('customer-name'), '*Modalidad:* ' + byId('customer').querySelector('[name=mode]:checked').dataset.label);
   if (delivery) {
     message.push('*Dirección:* ' + value('address'));
     if (value('references')) message.push('*Referencias:* ' + value('references'));
   }
   message.push('*Método de pago:* ' + (value('payment') || 'Por confirmar'));
-  if (value('notes')) message.push('*Notas adicionales:* ' + value('notes'));
   window.open(byId('phone').href + '?text=' + encodeURIComponent(message.join('\n')), '_blank', 'noopener,noreferrer');
   byId('finished-box').hidden = false;
   byId('finished-box').scrollIntoView({ block: 'nearest' });

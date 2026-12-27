@@ -260,11 +260,10 @@
     </div>
     <label>Tu nombre<input id="customer-name" required maxlength="100" autocomplete="name"></label>
     <label>Forma de pago<select id="payment"><option value="">Por confirmar</option><option>Efectivo</option><option>Consultar transferencia (sujeta a confirmación)</option></select></label>
-    <details><summary>Agregar una nota</summary><textarea id="notes" rows="2" maxlength="400" aria-label="Nota para tu pedido" placeholder="Ej. sin cebolla"></textarea></details>
     <p id="closed-warning" hidden></p>
-    <small id="delivery-cost" hidden>El costo de envío se confirma por WhatsApp.</small>
     <div class="send">
-      <p class="total"><span>Subtotal</span><strong id="summary-total"></strong></p>
+      <p class="total"><span>Total aproximado</span><strong id="summary-total"></strong></p>
+      <small><strong id="delivery-cost" hidden>COSTO DE ENVÍO NO INCLUIDO. </strong>Te confirmamos el total por WhatsApp.</small>
       <button id="checkout"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/></svg>Pedir por WhatsApp</button>
     </div>
   </form>
