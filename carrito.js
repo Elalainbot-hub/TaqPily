@@ -1,82 +1,205 @@
 'use strict';
+
 const byId = id => document.getElementById(id);
 const products = new Map();
-const quantities = new Map();
-const key = 'taqueria-pily.carrito.v1';
-const money = amount => '$' + amount.toLocaleString('es-MX');
-for (const card of document.querySelectorAll('[data-id]')) {
-  const id = card.dataset.id;
-  const name = card.querySelector('h4').textContent;
+const money = value => '$' + value.toLocaleString('es-MX') + ' MXN';
+const storageKey = 'taqueria-pily.carrito.v2';
+const oldKey = 'taqueria-pily.carrito.v1';
+const fresh = () => ({ orders: [{}], active: 0, drinks: {} });
+
+for (const card of document.querySelectorAll('article[data-id]')) {
+  const name = card.querySelector('h3').textContent;
   const detail = card.querySelector('small').textContent;
-  const label = detail.includes('litro') ? name + ' · ' + detail : name;
-  products.set(id, {label, price: Number(card.dataset.price), taco: card.dataset.category === 'Tacos'});
-  const button = card.querySelector('button');
-  button.hidden = false;
-  button.onclick = () => change(id, 1);
-}
-try {
-  for (const [id, qty] of Object.entries(JSON.parse(localStorage.getItem(key)) || {})) {
-    if (products.has(id) && Number.isSafeInteger(qty) && qty > 0 && Number.isSafeInteger(qty * products.get(id).price)) quantities.set(id, qty);
+  const id = card.dataset.id;
+  products.set(id, {
+    label: detail.includes('litro') ? name + ' · ' + detail : name,
+    taco: card.dataset.category === 'Tacos',
+    price: Number(card.dataset.price),
+    quantity: card.querySelector('.quantity'),
+    minus: card.querySelector('[data-step="-1"]')
+  });
+  card.querySelector('.stepper').hidden = false;
+  for (const button of card.querySelectorAll('[data-step]')) {
+    button.onclick = () => changeQuantity(id, Number(button.dataset.step));
   }
-} catch { /* El carrito funciona en memoria si falla el almacenamiento. */ }
-function change(id, delta) {
-  const qty = (quantities.get(id) || 0) + delta;
-  if (!Number.isSafeInteger(qty * products.get(id).price)) return;
-  if (qty > 0) quantities.set(id, qty);
-  else quantities.delete(id);
-  try { localStorage.setItem(key, JSON.stringify(Object.fromEntries(quantities))); } catch { /* Modo sin almacenamiento. */ }
-  render();
-  byId('status').textContent = products.get(id).label + ': ' + qty + ' en el pedido.';
 }
-function element(tag, text, className) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  if (className) node.className = className;
-  return node;
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
-function render() {
-  const lines = byId('lines');
-  const active = document.activeElement;
-  const previous = active?.dataset.control;
-  lines.replaceChildren();
-  let tacos = 0, total = 0, units = 0;
-  const message = ['Hola, mi pedido es:'];
-  for (const [id, qty] of quantities) {
-    const {label, price, taco} = products.get(id);
-    const amount = price * qty;
-    total += amount;
-    units += qty;
-    if (taco) tacos += qty;
-    message.push(qty + ' × ' + label);
-    const row = element('div', '', 'line');
-    row.append(element('strong',label,'line-name'), element('span',money(amount)));
-    const actions = element('div','','actions');
-    for (const [text, delta, verb] of [['−',-1,'Restar uno'],['+',1,'Agregar uno'],['Quitar',-qty,'Quitar']]) {
-      const button = element('button',text);
-      button.dataset.control = id + verb;
-      button.setAttribute('aria-label',verb + ': ' + label);
-      button.onclick = () => change(id, delta);
-      actions.append(button);
-      if (delta === -1 && text === '−') actions.append(element('span',String(qty)));
+
+function restore() {
+  const result = fresh();
+  try {
+    const saved = localStorage.getItem(storageKey);
+    const legacy = saved === null && localStorage.getItem(oldKey);
+    if (!saved && !legacy) return result;
+    const data = JSON.parse(saved ?? legacy);
+    let skipped = false;
+    function copy(items, destination, taco) {
+      if (!isRecord(items)) throw Error('Formato de carrito desconocido');
+      for (const [id, qty] of Object.entries(items)) {
+        const p = products.get(id);
+        if (!p || !Number.isSafeInteger(qty) || qty < 1 || !Number.isSafeInteger(p.price * qty) ||
+            (taco !== undefined && p.taco !== taco)) {
+          skipped = true;
+          continue;
+        }
+        const target = destination ?? (p.taco ? result.orders[0] : result.drinks);
+        target[id] = qty;
+      }
     }
-    row.append(actions);
-    lines.append(row);
+    if (legacy) {
+      copy(data);
+      byId('notice').textContent = 'Recuperamos tu carrito anterior: los tacos están en la Orden 1 y las bebidas son compartidas.';
+    } else {
+      if (!Array.isArray(data.orders) || !data.orders.length) throw Error('Faltan órdenes');
+      result.orders = data.orders.map(items => {
+        const order = {};
+        copy(items, order, true);
+        return order;
+      });
+      copy(data.drinks, result.drinks, false);
+      result.active = Number.isInteger(data.active) && data.orders[data.active] ? data.active : 0;
+    }
+    if (skipped) byId('notice').textContent += ' Revisa tu pedido: algunas partidas guardadas ya no son válidas.';
+  } catch {
+    byId('notice').textContent = 'No se pudo recuperar el carrito guardado. Revisa el pedido antes de continuar.';
+    return fresh();
   }
-  if (!units) lines.append(element('p','Tu pedido está vacío.'));
-  byId('count').textContent = units;
-  byId('subtotal').textContent = money(total) + ' MXN';
-  const missing = 10 - tacos;
-  byId('minimum').textContent = missing > 0 ? (missing === 1 ? 'Falta 1 taco' : 'Faltan ' + missing + ' tacos') + ' para entrega a domicilio.' : '';
-  const checkout = byId('checkout');
-  checkout.setAttribute('aria-disabled',String(missing > 0));
-  if (missing > 0) checkout.removeAttribute('href');
-  else checkout.href = 'https://wa.me/529531226125?text=' + encodeURIComponent(message.join('\n'));
-  if (previous) {
-    const next = Array.from(lines.querySelectorAll('button')).find(button => button.dataset.control === previous);
-    (next || lines.querySelector('button') || byId('close')).focus();
+  return result;
+}
+const state = restore();
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    byId('notice').textContent = 'Puedes seguir pidiendo, pero este navegador no pudo guardar el carrito.';
   }
 }
-byId('open').hidden = false;
-byId('open').onclick = () => byId('cart').showModal();
+function changeQuantity(id, delta) {
+  const product = products.get(id);
+  const items = product.taco ? state.orders[state.active] : state.drinks;
+  const qty = (items[id] || 0) + delta;
+  if (qty < 0 || !Number.isSafeInteger(qty * product.price)) return;
+  if (qty) items[id] = qty;
+  else delete items[id];
+  update();
+  byId('status').textContent = product.label + ': ' + qty;
+}
+
+// Los índices identifican las órdenes por su posición en el pedido.
+function selectOrders() {
+  const select = byId('active-order');
+  select.replaceChildren(...state.orders.map((_, i) => new Option('Orden ' + (i + 1), i)));
+  select.value = state.active;
+}
+byId('active-order').onchange = event => {
+  state.active = Number(event.target.value);
+  update();
+};
+byId('create').onclick = () => {
+  state.orders.push({});
+  state.active = state.orders.length - 1;
+  selectOrders();
+  update();
+  byId('active-order').focus();
+};
+byId('remove').onclick = () => {
+  if (Object.keys(state.orders[state.active]).length &&
+      !window.confirm('¿Eliminar la Orden ' + (state.active + 1) + ' y sus tacos?')) return;
+  state.orders.splice(state.active, 1);
+  if (!state.orders.length) state.orders.push({});
+  state.active = Math.min(state.active, state.orders.length - 1);
+  selectOrders();
+  update();
+  byId('active-order').focus();
+};
+
+function summarize() {
+  let tacos = 0;
+  let subtotal = 0;
+  const groups = [];
+  function group(title, items) {
+    const lines = [];
+    for (const [id, qty] of Object.entries(items)) {
+      const product = products.get(id);
+      subtotal += qty * product.price;
+      let label = product.label;
+      if (product.taco) {
+        tacos += qty;
+        label = label.replace(/^Taco\b/i, qty === 1 ? 'taco' : 'tacos');
+      }
+      lines.push(qty + ' ' + label);
+    }
+    if (lines.length) groups.push({ title, lines });
+  }
+  state.orders.forEach((order, i) => group('Orden ' + (i + 1), order));
+  group('Bebidas', state.drinks);
+  return { tacos, subtotal, groups };
+}
+function refresh() {
+  for (const [id, product] of products) {
+    const items = product.taco ? state.orders[state.active] : state.drinks;
+    const qty = items[id] || 0;
+    product.quantity.textContent = qty;
+    product.minus.disabled = qty === 0;
+  }
+  const { tacos, subtotal } = summarize();
+  byId('count').textContent = tacos + (tacos === 1 ? ' taco' : ' tacos');
+  byId('subtotal').textContent = money(subtotal);
+}
+function update() {
+  save();
+  refresh();
+}
+byId('open').onclick = () => {
+  const { tacos, subtotal, groups } = summarize();
+  const lines = byId('lines');
+  lines.replaceChildren();
+  if (!groups.length) lines.textContent = 'Tu pedido está vacío.';
+  const message = ['Hola, me gustaría realizar el siguiente pedido:', ''];
+  for (const group of groups) {
+    const heading = document.createElement('h3');
+    heading.textContent = group.title;
+    const list = document.createElement('ul');
+    message.push('*' + group.title + '*');
+    for (const line of group.lines) {
+      const entry = document.createElement('li');
+      entry.textContent = line;
+      list.append(entry);
+      message.push('- ' + line);
+    }
+    lines.append(heading, list);
+    message.push('');
+  }
+  const totalTacos = 'Total de tacos:';
+  const subtotalLabel = 'Subtotal de productos:';
+  byId('summary-total').textContent = totalTacos + ' ' + tacos + '\n' + subtotalLabel + ' ' + money(subtotal);
+  const checkout = byId('checkout');
+  checkout.setAttribute('aria-disabled', String(groups.length === 0));
+  if (groups.length === 0) {
+    checkout.removeAttribute('href');
+  } else {
+    message.push(
+      '*' + totalTacos + '* ' + tacos,
+      '*' + subtotalLabel + '* ' + money(subtotal),
+      '*Costo de envío no incluido*', '',
+      '*Pedido a nombre de:*', '',
+      '*Enviar a:*', '',
+      '*Alguna referencia adicional para localizar el domicilio:*', ''
+    );
+    checkout.href = byId('phone').href + '?text=' + encodeURIComponent(message.join('\n'));
+  }
+  byId('cart').showModal();
+};
 byId('close').onclick = () => byId('cart').close();
-render();
+selectOrders();
+refresh();
+byId('editor').hidden = false;
+const bar = document.querySelector('.orderbar');
+bar.hidden = false;
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px');
+}).observe(bar);
