@@ -26,12 +26,14 @@ for (const p of products) {
   }
   ids.add(p.id);
 }
+// «Por pieza» y «Por unidad» se conservan para lectores de pantalla y para el carrito.
 function card(p) {
   const label = escape(p.name + ' · ' + p.detail);
-  const photo = p.foto ? `<img class="thumbnail" src="${escape(p.foto)}" alt="" width="72" height="54" loading="lazy">` : '';
+  const photo = p.foto ? `<img class="plate" src="${escape(p.foto)}" alt="" width="216" height="162">` : '';
+  const detailClass = p.detail.startsWith('Por ') ? ' class="sr"' : '';
   return `<article${p.anterior ? ' hidden' : ''} data-id="${p.id}" data-price="${p.price}" data-category="${p.category}">
-    <div>${photo}<h3>${escape(p.name)}</h3><small>${escape(p.detail)}</small></div>
-    <strong>$${p.price}</strong>
+    ${photo}<div class="info"><h3>${escape(p.name)}</h3><small${detailClass}>${escape(p.detail)}</small></div>
+    <strong class="price">$${p.price}</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: ${label}" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -51,34 +53,38 @@ function categoryCards(category) {
     grouped.add(p.grupo);
     const variants = products.filter(product => product.grupo === p.grupo && product.category === category);
     const options = variants.map(v => `<option value="${v.id}">${escape(v.detail)}</option>`).join('');
-    cards.push(`<div class="variants"><label hidden>${escape(p.selector)} · ${escape(p.name)}
-      <select>${options}</select></label>${variants.map(card).join('\n')}</div>`);
+    cards.push(`<div class="variants"><span class="name" aria-hidden="true">${escape(p.name)}</span>
+      <select aria-label="${escape(p.selector)}: ${escape(p.name)}">${options}</select>
+      ${variants.map(card).join('\n')}</div>`);
   }
   return cards.join('\n');
 }
-const sections = ['Tacos','Bebidas'].map(category => {
-  const note = category === 'Tacos'
-    ? 'Servicio a domicilio con costo adicional por confirmar. Fotos ilustrativas.'
-    : 'Compartidas entre todas las órdenes.';
-  const editor = category === 'Tacos' ? `<div class="editor" id="editor" hidden>
-      <label>Editando <select id="active-order"></select></label>
-      <button id="create">+ Agregar otra orden (para otra persona)</button>
-      <button id="remove">Eliminar orden</button>
-    </div>` : '';
-  return `<section id="${category.toLowerCase()}"><h2>${category}</h2><p>${note}</p>${editor}<div class="products">
-    ${categoryCards(category)}
-  </div></section>`;
-});
+const sections = [
+  `<section id="tacos"><div class="section-head"><h2>Tacos</h2><a href="#bebidas">Ir a bebidas</a></div>
+  <div class="editor" id="editor" hidden>
+    <div id="order-tabs" role="group" aria-label="Orden que estás llenando"></div>
+    <button id="create-more" aria-label="Agregar otra orden">+<span> Orden</span></button>
+    <button id="remove">Eliminar</button>
+  </div>
+  <div class="products tacos">
+    ${categoryCards('Tacos')}
+  </div>
+  <button class="quiet" id="create" hidden>+ Otra orden, para otra persona</button></section>`,
+  `<section id="bebidas"><div class="section-head"><h2>Bebidas</h2><small id="drinks-note" hidden>Para todas las órdenes</small></div>
+  <div class="products drinks">
+    ${categoryCards('Bebidas')}
+  </div></section>`
+];
 const maps = mapsLink(config.googleMaps);
-const icon = '<span aria-hidden="true">📍</span>';
 const schedule = config.horario;
 const formatTime = time => new Intl.DateTimeFormat('es-MX', {
   hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC'
 }).format(new Date('2000-01-01T' + time + ':00Z'));
+const pin = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>';
 const contact = [
-  `<span id="schedule" data-zone="${escape(schedule.zona)}" data-start="${schedule.apertura}" data-end="${schedule.cierre}" data-after-hours="${config.permitirFueraDeHorario}">Lun–dom · ${formatTime(schedule.apertura)}–${formatTime(schedule.cierre)}</span>`,
-  `<a id="phone" href="https://wa.me/${config.whatsapp}">WhatsApp · ${config.whatsapp.slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}</a>`,
-  maps ? `<a href="${escape(maps)}">${icon} Cómo llegar</a>` : `<button disabled>${icon} Cómo llegar</button>`
+  `<p id="schedule" data-zone="${escape(schedule.zona)}" data-start="${schedule.apertura}" data-end="${schedule.cierre}" data-after-hours="${config.permitirFueraDeHorario}">Lunes a domingo, ${formatTime(schedule.apertura)} a ${formatTime(schedule.cierre)}</p>`,
+  `<a class="button" id="phone" href="https://wa.me/${config.whatsapp}">WhatsApp ${config.whatsapp.slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}</a>`,
+  maps ? `<a class="button" href="${escape(maps)}" target="_blank" rel="noopener">${pin}Abrir en Google Maps</a>` : `<button class="button" disabled>${pin}Abrir en Google Maps</button>`
 ];
 let html = read('index.html');
 for (const [marker, contents] of [['catalogo', sections], ['contacto', contact]]) {

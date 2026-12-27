@@ -12,12 +12,16 @@ Después de editar esos archivos ejecuta `node generar-menu.mjs` con Node 22. Re
 
 ## Pedidos
 
-Cada persona tiene su orden de tacos. Las bebidas se comparten. El resumen permite modificar cantidades, quitar productos y vaciar el pedido previa confirmación. Cualquier pedido con al menos un producto puede continuar.
+Cada persona puede tener su orden de tacos. Con una sola orden no se muestran controles adicionales; «+ Otra orden, para otra persona» aparece después de agregar el primer taco y, desde la segunda, las órdenes se eligen con pestañas. Las bebidas se comparten. La barra inferior aparece con el primer producto. En el resumen se ajustan cantidades (restar hasta cero quita el producto) o se vacía el pedido previa confirmación.
 
-El cliente completa nombre y modalidad. En entrega a domicilio se requiere dirección y el envío queda por confirmar. Para recoger se omiten dirección, referencias y envío. Las notas son opcionales. Los datos del formulario permanecen en memoria y se incorporan al mensaje al continuar a WhatsApp. localStorage guarda únicamente el carrito y la orden activa.
+El cliente elige modalidad y escribe su nombre. En entrega a domicilio se requiere dirección y el envío queda por confirmar. Para recoger se omiten dirección, referencias y envío. La nota es opcional. Los datos del formulario permanecen en memoria y se incorporan al mensaje al continuar a WhatsApp. localStorage guarda únicamente el carrito y la orden activa.
 
-Abrir WhatsApp conserva el pedido. El cliente puede volver a corregirlo o usar «Ya terminé mi pedido» y confirmar para vaciarlo.
+Abrir WhatsApp conserva el pedido. El cliente puede volver a corregirlo o usar «Terminé, vaciar pedido» y confirmar.
+
+## Diseño
+
+Los colores están al inicio de `estilos.css` y provienen del logotipo. Las tipografías Lilita One (títulos) y Nunito (texto) se sirven desde `assets/` y tienen licencia SIL Open Font License 1.1.
 
 ## Imágenes
 
-La portada y el logo WebP pesan 150 672 y 14 362 bytes. Las cinco imágenes ilustrativas del menú suman 59 804 bytes y se cargan de forma diferida. El total referenciado es 224 838 bytes, frente a 1 719 687 de las dos imágenes originales. Los originales se conservan en assets. Para usar fotos propias, reemplaza los archivos identificados en el campo foto de cada taco o cambia sus rutas y regenera el HTML.
+`assets/logo.webp` se genera a partir de `logo.png`. La foto de portada solo se descarga en pantallas de 761 px o más. Las fotos del menú son ilustrativas; para usar propias, reemplaza los archivos indicados en el campo `foto` de cada taco y regenera el HTML. Conviene que sean cuadradas, de al menos 300 px y con el taco centrado, porque se muestran en círculo.

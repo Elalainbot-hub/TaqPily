@@ -4,50 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="Consulta el menú de Taquería Pily en Putla. Tacos desde 1980 y pedidos a domicilio por WhatsApp.">
+  <meta name="theme-color" content="#ffe97a">
   <title>Taquería Pily · El original taco putleco</title>
   <link rel="icon" href="assets/logo.webp">
+  <link rel="preload" href="assets/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="estilos.css">
   <script src="carrito.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#menu">Saltar al menú</a>
-<header id="inicio">
-  <div class="wrap bar">
-    <a class="brand" href="#inicio"><img src="assets/logo.webp" width="155" height="160" alt="">Taquería Pily</a>
-    <nav aria-label="Principal"><a href="#menu">Menú</a><a href="#historia">Historia</a></nav>
+<header class="hero" id="inicio">
+  <div class="hero-copy">
+    <img class="logo" src="assets/logo.webp" width="415" height="420" alt="Taquería Pily, desde 1980">
+    <div>
+      <h1>El original taco putleco</h1>
+      <p id="hours-status" hidden></p>
+      <a class="where" href="#visitanos">Horario y ubicación</a>
+    </div>
   </div>
-  <div class="location"><div class="wrap details">
-    <strong id="hours-status" hidden></strong>
-    <span>Calle Morelos 9, Putla Villa de Guerrero, Oaxaca</span>
-    <!-- contacto-inicio -->
-<span id="schedule" data-zone="America/Mexico_City" data-start="18:00" data-end="23:00" data-after-hours="true">Lun–dom · 6:00 p.m.–11:00 p.m.</span>
-<a id="phone" href="https://wa.me/529531226125">WhatsApp · 953 122 6125</a>
-<a href="https://maps.app.goo.gl/FhoJnJn1VG6XpoPMA"><span aria-hidden="true">📍</span> Cómo llegar</a>
-<!-- contacto-fin -->
-  </div></div>
+  <picture class="hero-photo">
+    <source media="(min-width: 761px)" srcset="assets/tacos.webp">
+    <img src="data:," width="1080" height="720" alt="">
+  </picture>
 </header>
 <main>
-  <section class="hero">
-    <div class="hero-copy"><div class="hero-inner">
-      <p class="kicker"><span></span> PUTLA · DESDE 1980</p>
-      <h1>El original<br><em>taco putleco.</em></h1>
-      <p class="intro">Tacos de tripa, bistec, chorizo, enchilada y pollo. Elige tus favoritos y pide a domicilio o recoge en la taquería.</p>
-      <a href="#menu" class="primary">Ver el menú ↓</a>
-    </div></div>
-    <figure><img src="assets/tacos.webp" width="1080" height="720" fetchpriority="high" alt="Imagen ilustrativa de tacos de bistec con limón"></figure>
-  </section>
-  <section class="wrap menu" id="menu" aria-label="Menú">
-    <nav class="categories" aria-label="Categorías"><a href="#tacos">Tacos</a><a href="#bebidas">Bebidas</a></nav>
+  <div class="wrap menu" id="menu">
     <p id="notice" role="status"></p>
     <!-- catalogo-inicio -->
-<section id="tacos"><h2>Tacos</h2><p>Servicio a domicilio con costo adicional por confirmar. Fotos ilustrativas.</p><div class="editor" id="editor" hidden>
-      <label>Editando <select id="active-order"></select></label>
-      <button id="create">+ Agregar otra orden (para otra persona)</button>
-      <button id="remove">Eliminar orden</button>
-    </div><div class="products">
+<section id="tacos"><div class="section-head"><h2>Tacos</h2><a href="#bebidas">Ir a bebidas</a></div>
+  <div class="editor" id="editor" hidden>
+    <div id="order-tabs" role="group" aria-label="Orden que estás llenando"></div>
+    <button id="create-more" aria-label="Agregar otra orden">+<span> Orden</span></button>
+    <button id="remove">Eliminar</button>
+  </div>
+  <div class="products tacos">
     <article data-id="tripa" data-price="20" data-category="Tacos">
-    <div><img class="thumbnail" src="assets/tripa.webp" alt="" width="72" height="54" loading="lazy"><h3>Taco de tripa</h3><small>Por pieza</small></div>
-    <strong>$20</strong>
+    <img class="plate" src="assets/tripa.webp" alt="" width="216" height="162"><div class="info"><h3>Taco de tripa</h3><small class="sr">Por pieza</small></div>
+    <strong class="price">$20</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Taco de tripa · Por pieza" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -55,8 +48,8 @@
     </div>
   </article>
 <article data-id="bistec" data-price="18" data-category="Tacos">
-    <div><img class="thumbnail" src="assets/bistec.webp" alt="" width="72" height="54" loading="lazy"><h3>Taco de bistec</h3><small>Por pieza</small></div>
-    <strong>$18</strong>
+    <img class="plate" src="assets/bistec.webp" alt="" width="216" height="162"><div class="info"><h3>Taco de bistec</h3><small class="sr">Por pieza</small></div>
+    <strong class="price">$18</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Taco de bistec · Por pieza" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -64,8 +57,8 @@
     </div>
   </article>
 <article data-id="chorizo" data-price="18" data-category="Tacos">
-    <div><img class="thumbnail" src="assets/chorizo.webp" alt="" width="72" height="54" loading="lazy"><h3>Taco de chorizo</h3><small>Por pieza</small></div>
-    <strong>$18</strong>
+    <img class="plate" src="assets/chorizo.webp" alt="" width="216" height="162"><div class="info"><h3>Taco de chorizo</h3><small class="sr">Por pieza</small></div>
+    <strong class="price">$18</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Taco de chorizo · Por pieza" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -73,8 +66,8 @@
     </div>
   </article>
 <article data-id="enchilada" data-price="18" data-category="Tacos">
-    <div><img class="thumbnail" src="assets/enchilada.webp" alt="" width="72" height="54" loading="lazy"><h3>Taco de enchilada</h3><small>Por pieza</small></div>
-    <strong>$18</strong>
+    <img class="plate" src="assets/enchilada.webp" alt="" width="216" height="162"><div class="info"><h3>Taco de enchilada</h3><small class="sr">Por pieza</small></div>
+    <strong class="price">$18</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Taco de enchilada · Por pieza" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -82,19 +75,21 @@
     </div>
   </article>
 <article data-id="pollo" data-price="18" data-category="Tacos">
-    <div><img class="thumbnail" src="assets/pollo.webp" alt="" width="72" height="54" loading="lazy"><h3>Taco de pollo</h3><small>Por pieza</small></div>
-    <strong>$18</strong>
+    <img class="plate" src="assets/pollo.webp" alt="" width="216" height="162"><div class="info"><h3>Taco de pollo</h3><small class="sr">Por pieza</small></div>
+    <strong class="price">$18</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Taco de pollo · Por pieza" data-step="-1">−</button>
       <span class="quantity">0</span>
       <button aria-label="Agregar: Taco de pollo · Por pieza" data-step="1">+</button>
     </div>
   </article>
-  </div></section>
-<section id="bebidas"><h2>Bebidas</h2><p>Compartidas entre todas las órdenes.</p><div class="products">
+  </div>
+  <button class="quiet" id="create" hidden>+ Otra orden, para otra persona</button></section>
+<section id="bebidas"><div class="section-head"><h2>Bebidas</h2><small id="drinks-note" hidden>Para todas las órdenes</small></div>
+  <div class="products drinks">
     <article data-id="pepsi" data-price="25" data-category="Bebidas">
-    <div><h3>Pepsi</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Pepsi</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Pepsi · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -102,18 +97,19 @@
     </div>
   </article>
 <article hidden data-id="jarritos" data-price="25" data-category="Bebidas">
-    <div><h3>Jarritos de sabores</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Jarritos de sabores</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Jarritos de sabores · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
       <button aria-label="Agregar: Jarritos de sabores · Por unidad" data-step="1">+</button>
     </div>
   </article>
-<div class="variants"><label hidden>Sabor · Jarritos
-      <select><option value="jarritos-tamarindo">Tamarindo</option><option value="jarritos-mandarina">Mandarina</option><option value="jarritos-ponche">Ponche de frutas</option></select></label><article data-id="jarritos-tamarindo" data-price="25" data-category="Bebidas">
-    <div><h3>Jarritos</h3><small>Tamarindo</small></div>
-    <strong>$25</strong>
+<div class="variants"><span class="name" aria-hidden="true">Jarritos</span>
+      <select aria-label="Sabor: Jarritos"><option value="jarritos-tamarindo">Tamarindo</option><option value="jarritos-mandarina">Mandarina</option><option value="jarritos-ponche">Ponche de frutas</option></select>
+      <article data-id="jarritos-tamarindo" data-price="25" data-category="Bebidas">
+    <div class="info"><h3>Jarritos</h3><small>Tamarindo</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Jarritos · Tamarindo" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -121,8 +117,8 @@
     </div>
   </article>
 <article data-id="jarritos-mandarina" data-price="25" data-category="Bebidas">
-    <div><h3>Jarritos</h3><small>Mandarina</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Jarritos</h3><small>Mandarina</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Jarritos · Mandarina" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -130,8 +126,8 @@
     </div>
   </article>
 <article data-id="jarritos-ponche" data-price="25" data-category="Bebidas">
-    <div><h3>Jarritos</h3><small>Ponche de frutas</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Jarritos</h3><small>Ponche de frutas</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Jarritos · Ponche de frutas" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -139,8 +135,8 @@
     </div>
   </article></div>
 <article data-id="mirinda" data-price="25" data-category="Bebidas">
-    <div><h3>Mirinda</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Mirinda</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Mirinda · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -148,8 +144,8 @@
     </div>
   </article>
 <article data-id="sangria" data-price="25" data-category="Bebidas">
-    <div><h3>Sangría</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Sangría</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Sangría · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -157,8 +153,8 @@
     </div>
   </article>
 <article data-id="seven-up" data-price="25" data-category="Bebidas">
-    <div><h3>Seven Up</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Seven Up</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Seven Up · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -166,8 +162,8 @@
     </div>
   </article>
 <article data-id="manzanita" data-price="25" data-category="Bebidas">
-    <div><h3>Manzanita</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Manzanita</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Manzanita · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -175,8 +171,8 @@
     </div>
   </article>
 <article data-id="jumex-guayaba" data-price="25" data-category="Bebidas">
-    <div><h3>Jugo Jumex de guayaba</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Jugo Jumex de guayaba</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Jugo Jumex de guayaba · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -184,8 +180,8 @@
     </div>
   </article>
 <article data-id="jumex-naranja" data-price="25" data-category="Bebidas">
-    <div><h3>Jugo Jumex de naranja</h3><small>Por unidad</small></div>
-    <strong>$25</strong>
+    <div class="info"><h3>Jugo Jumex de naranja</h3><small class="sr">Por unidad</small></div>
+    <strong class="price">$25</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Jugo Jumex de naranja · Por unidad" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -193,18 +189,19 @@
     </div>
   </article>
 <article data-id="epura" data-price="15" data-category="Bebidas">
-    <div><h3>Agua ePura</h3><small>½ litro</small></div>
-    <strong>$15</strong>
+    <div class="info"><h3>Agua ePura</h3><small>½ litro</small></div>
+    <strong class="price">$15</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Agua ePura · ½ litro" data-step="-1">−</button>
       <span class="quantity">0</span>
       <button aria-label="Agregar: Agua ePura · ½ litro" data-step="1">+</button>
     </div>
   </article>
-<div class="variants"><label hidden>Presentación · Agua de sabor (jamaica)
-      <select><option value="jamaica-medio">½ litro</option><option value="jamaica-litro">1 litro</option></select></label><article data-id="jamaica-medio" data-price="15" data-category="Bebidas">
-    <div><h3>Agua de sabor (jamaica)</h3><small>½ litro</small></div>
-    <strong>$15</strong>
+<div class="variants"><span class="name" aria-hidden="true">Agua de sabor (jamaica)</span>
+      <select aria-label="Presentación: Agua de sabor (jamaica)"><option value="jamaica-medio">½ litro</option><option value="jamaica-litro">1 litro</option></select>
+      <article data-id="jamaica-medio" data-price="15" data-category="Bebidas">
+    <div class="info"><h3>Agua de sabor (jamaica)</h3><small>½ litro</small></div>
+    <strong class="price">$15</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Agua de sabor (jamaica) · ½ litro" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -212,8 +209,8 @@
     </div>
   </article>
 <article data-id="jamaica-litro" data-price="30" data-category="Bebidas">
-    <div><h3>Agua de sabor (jamaica)</h3><small>1 litro</small></div>
-    <strong>$30</strong>
+    <div class="info"><h3>Agua de sabor (jamaica)</h3><small>1 litro</small></div>
+    <strong class="price">$30</strong>
     <div class="stepper" hidden>
       <button aria-label="Restar: Agua de sabor (jamaica) · 1 litro" data-step="-1">−</button>
       <span class="quantity">0</span>
@@ -222,37 +219,56 @@
   </article></div>
   </div></section>
 <!-- catalogo-fin -->
-    <noscript>Para pedir, usa el contacto de WhatsApp en el encabezado.</noscript>
-  </section>
-  <section id="historia"><div class="wrap story">
-    <p class="kicker">DESDE 1980</p><h2>Nuestra historia</h2>
-    <p>Taquería Pily abrió sus puertas en Putla en 1980. Desde entonces, Putla es la casa del original taco putleco.</p>
-  </div></section>
+    <noscript>Para pedir, escríbenos por WhatsApp. El número está al final de la página.</noscript>
+  </div>
 </main>
-<aside class="orderbar" aria-label="Pedido actual" hidden><div class="wrap bar-content">
-  <div><strong id="count"></strong><small>Subtotal de productos</small></div>
-  <strong id="subtotal"></strong><button class="primary" id="open">Ordenar</button>
-</div></aside>
+<footer id="visitanos"><div class="wrap visit">
+  <div>
+    <h2>Visítanos</h2>
+    <p>Calle Morelos 9, Putla Villa de Guerrero, Oaxaca</p>
+    <!-- contacto-inicio -->
+<p id="schedule" data-zone="America/Mexico_City" data-start="18:00" data-end="23:00" data-after-hours="true">Lunes a domingo, 6:00 p.m. a 11:00 p.m.</p>
+<a class="button" id="phone" href="https://wa.me/529531226125">WhatsApp 953 122 6125</a>
+<a class="button" href="https://maps.app.goo.gl/FhoJnJn1VG6XpoPMA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>Abrir en Google Maps</a>
+<!-- contacto-fin -->
+  </div>
+  <div>
+    <h2>Desde 1980</h2>
+    <p>Taquería Pily abrió sus puertas en Putla en 1980. Desde entonces, Putla es la casa del original taco putleco.</p>
+    <p>Entregamos en Putla y sus alrededores, con costo de envío por confirmar.</p>
+    <small>Fotos ilustrativas.</small>
+  </div>
+</div></footer>
+<aside class="orderbar" aria-label="Pedido actual" hidden>
+  <button id="open"><span><b>Ver mi pedido</b><small id="count"></small></span><strong id="subtotal"></strong></button>
+</aside>
 <dialog id="cart" aria-labelledby="cart-title">
-  <div class="dialog-head"><h2 id="cart-title">Tu pedido</h2><button id="close" aria-label="Cerrar resumen">×</button></div>
+  <div class="dialog-head"><h2 id="cart-title">Tu pedido</h2><button id="close" aria-label="Cerrar pedido">×</button></div>
   <div id="lines"></div>
-  <div class="review-total"><strong id="summary-total"></strong><button id="clear">Vaciar pedido</button></div>
+  <button class="quiet" id="clear">Vaciar pedido</button>
   <form id="customer">
-    <label>Nombre (obligatorio)<input id="customer-name" required maxlength="100"></label>
-    <label>Modalidad (obligatoria)<select id="mode" required>
-      <option value="">Selecciona una modalidad</option><option value="delivery">A domicilio</option><option value="pickup">Recoger en el establecimiento</option>
-    </select></label>
+    <fieldset>
+      <legend>¿Cómo lo quieres?</legend>
+      <div class="choices">
+        <label><input type="radio" name="mode" value="delivery" data-label="A domicilio" required><span>A domicilio</span></label>
+        <label><input type="radio" name="mode" value="pickup" data-label="Recoger en el establecimiento"><span>Paso a recoger</span></label>
+      </div>
+    </fieldset>
     <div id="delivery-fields" hidden>
-      <label>Dirección (obligatoria para entrega)<textarea id="address" maxlength="400"></textarea></label>
-      <label>Referencias del domicilio (opcional)<input id="references" maxlength="300"></label>
+      <label>Dirección<textarea id="address" rows="2" maxlength="400" autocomplete="street-address" placeholder="Calle, número y colonia"></textarea></label>
+      <label>Referencias (opcional)<input id="references" maxlength="300" placeholder="Ej. portón verde, junto a la tienda"></label>
     </div>
-    <label>Método de pago<select id="payment"><option value="">Por confirmar</option><option>Efectivo</option><option>Consultar transferencia (sujeta a confirmación)</option></select></label>
-    <label>Notas adicionales (opcional)<textarea id="notes" maxlength="400"></textarea></label>
-    <small id="delivery-cost" hidden>Servicio a domicilio con costo adicional por confirmar.</small>
+    <label>Tu nombre<input id="customer-name" required maxlength="100" autocomplete="name"></label>
+    <label>Forma de pago<select id="payment"><option value="">Por confirmar</option><option>Efectivo</option><option>Consultar transferencia (sujeta a confirmación)</option></select></label>
+    <details><summary>Agregar una nota</summary><textarea id="notes" rows="2" maxlength="400" aria-label="Nota para tu pedido" placeholder="Ej. sin cebolla"></textarea></details>
     <p id="closed-warning" hidden></p>
-    <button class="primary" id="checkout">Continuar en WhatsApp ↗</button>
+    <small id="delivery-cost" hidden>El costo de envío se confirma por WhatsApp.</small>
+    <div class="send">
+      <p class="total"><span>Subtotal</span><strong id="summary-total"></strong></p>
+      <button id="checkout"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/></svg>Pedir por WhatsApp</button>
+    </div>
   </form>
-  <button id="finished" hidden>Ya terminé mi pedido · Vaciar carrito</button>
+  <div id="finished-box" hidden><p>¿Ya enviaste el mensaje?</p><button class="quiet" id="finished">Terminé, vaciar pedido</button></div>
 </dialog>
 <div id="status" role="status" class="sr"></div>
 </body>
