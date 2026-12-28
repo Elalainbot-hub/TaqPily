@@ -22,10 +22,7 @@
       <a class="where" href="#visitanos">Horario y ubicación</a>
     </div>
   </div>
-  <picture class="hero-photo">
-    <source media="(min-width: 761px)" srcset="assets/tacos.webp">
-    <img src="data:," width="1080" height="720" alt="">
-  </picture>
+  <img class="hero-photo" src="assets/tacos.webp" width="1080" height="720" alt="Tacos de bistec con limón" fetchpriority="high">
 </header>
 <main>
   <div class="wrap menu" id="menu">
@@ -220,28 +217,30 @@
   </div></section>
 <!-- catalogo-fin -->
     <noscript>Para pedir, escríbenos por WhatsApp. El número está al final de la página.</noscript>
+    <aside class="orderbar outside" aria-label="Pedido actual" hidden>
+      <button id="open"><span><b>Ver mi pedido</b><small id="count"></small></span><strong id="subtotal"></strong></button>
+    </aside>
   </div>
-</main>
-<footer id="visitanos"><div class="wrap visit">
-  <div>
-    <h2>Visítanos</h2>
-    <p>Calle Morelos 9, Putla Villa de Guerrero, Oaxaca</p>
-    <!-- contacto-inicio -->
+  <section id="visitanos" aria-labelledby="visit-title">
+    <div class="wrap visit">
+      <h2 id="visit-title">Visítanos</h2>
+      <p>Calle Morelos 9, Putla Villa de Guerrero, Oaxaca</p>
+      <!-- contacto-inicio -->
 <p id="schedule" data-zone="America/Mexico_City" data-start="18:00" data-end="23:00" data-after-hours="true">Lunes a domingo, 6:00 p.m. a 11:00 p.m.</p>
 <a class="button" id="phone" href="https://wa.me/529531226125">WhatsApp 953 122 6125</a>
 <a class="button" href="https://maps.app.goo.gl/FhoJnJn1VG6XpoPMA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>Abrir en Google Maps</a>
 <!-- contacto-fin -->
-  </div>
-  <div>
+    </div>
+  </section>
+  <section class="wrap story">
     <h2>Desde 1980</h2>
     <p>Taquería Pily abrió sus puertas en Putla en 1980. Desde entonces, Putla es la casa del original taco putleco.</p>
-    <p>Entregamos en Putla y sus alrededores, con costo de envío por confirmar.</p>
-    <small>Fotos ilustrativas.</small>
-  </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>Entregamos en Putla y sus alrededores, con costo de envío por confirmar.</p>
+  <small>Fotos ilustrativas.</small>
 </div></footer>
-<aside class="orderbar" aria-label="Pedido actual" hidden>
-  <button id="open"><span><b>Ver mi pedido</b><small id="count"></small></span><strong id="subtotal"></strong></button>
-</aside>
 <dialog id="cart" aria-labelledby="cart-title">
   <div class="dialog-head"><h2 id="cart-title">Tu pedido</h2><button id="close" aria-label="Cerrar pedido">×</button></div>
   <div id="lines"></div>

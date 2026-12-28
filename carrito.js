@@ -184,7 +184,7 @@ function refresh() {
   if (summary.drinks) counts.push(summary.drinks + (summary.drinks === 1 ? ' bebida' : ' bebidas'));
   byId('count').textContent = counts.join(' y ');
   byId('subtotal').textContent = price(summary.subtotal);
-  document.querySelector('.orderbar').hidden = !summary.groups.length;
+  bar.hidden = !summary.groups.length;
   if (byId('cart').open) drawSummary(summary);
 }
 function update() {
@@ -348,8 +348,37 @@ updateMode();
 updateHours();
 setInterval(updateHours, 15000);
 document.addEventListener('visibilitychange', updateHours);
-refresh();
 const bar = document.querySelector('.orderbar');
+refresh();
+
+// Sticky mantiene la barra dentro del menú. Al salir, ocultarla conserva su espacio.
+const cover = byId('inicio');
+const outside = new Set([cover]);
+const boundaries = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.intersectionRatio >= 0.95) outside.add(entry.target);
+    else outside.delete(entry.target);
+  }
+  bar.classList.toggle('outside', outside.size > 0);
+}, { threshold: 0.95 });
+boundaries.observe(cover);
+boundaries.observe(document.querySelector('footer'));
+
+// Si el menú cabe completo, Visítanos puede verse mientras se sigue pidiendo.
+// En ese caso el pie marca la salida, y sticky ya evita cubrir el contacto.
+const visit = byId('visitanos');
+const menu = byId('menu');
+function syncVisitBoundary() {
+  if (menu.offsetHeight > document.documentElement.clientHeight) {
+    boundaries.observe(visit);
+  } else {
+    boundaries.unobserve(visit);
+    outside.delete(visit);
+    bar.classList.toggle('outside', outside.size > 0);
+  }
+}
+new ResizeObserver(syncVisitBoundary).observe(menu);
+window.addEventListener('resize', syncVisitBoundary);
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px');
 }).observe(bar);

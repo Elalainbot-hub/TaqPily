@@ -7,7 +7,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding: 12px 0 calc(var(--bar-height, 0px) + 12px); -webkit-text-size-adjust: 100%; }
-body { margin: 0; padding-bottom: var(--bar-height, 0px); background: var(--papel); color: var(--tinta); font: 500 17px/1.45 Nunito, system-ui, sans-serif; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 500 17px/1.45 Nunito, system-ui, sans-serif; }
 h1, h2 { font-family: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif; font-weight: 400; line-height: 1.02; margin: 0; text-wrap: balance; }
 h2 { font-size: 2rem; color: var(--vino); }
 h3, p { margin: 0; }
@@ -32,7 +32,7 @@ small { font-size: .88rem; color: var(--suave); }
 .is-open { color: #17552a; }
 .is-closed { color: var(--vino); }
 .where { display: inline-block; padding-block: 11px; font-size: .95rem; font-weight: 700; }
-.hero-photo { display: none; }
+.hero-photo { display: block; width: 100%; height: clamp(110px, 32vw, 190px); object-fit: cover; }
 
 /* Menú */
 .menu { padding-block: 34px 36px; }
@@ -69,21 +69,25 @@ html:not(.js) .variants > :is(select, .name) { display: none; }
 #remove { margin-left: auto; padding-inline: 4px; color: var(--vino); text-decoration: underline; font-size: .92rem; }
 #create-more { padding-inline: 6px; color: var(--vino); }
 
-/* Pie */
-footer { background: var(--vino); color: #fff3bf; }
-.visit { display: grid; gap: 28px; padding-block: 34px; }
-footer h2 { color: var(--masa); font-size: 1.6rem; margin-bottom: 8px; }
-footer p + p { margin-top: 8px; }
-footer small { display: block; margin-top: 12px; color: inherit; }
-.button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin: 14px 8px 0 0; padding: 8px 16px; border: 2px solid var(--masa); border-radius: 10px; background: none; font-weight: 800; text-decoration: none; }
+/* Ubicación, historia y pie */
+#visitanos, footer { background: var(--vino); color: #fff3bf; }
+.visit { display: grid; gap: 6px 16px; padding-block: 22px; }
+.visit h2 { color: var(--masa); font-size: 1.7rem; }
+.visit .button { justify-self: start; }
+.story { padding-block: 24px; }
+.story h2 { font-size: 1.7rem; margin-bottom: 8px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding-block: 14px; }
+footer small { color: inherit; }
+.button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 6px; padding: 8px 16px; border: 2px solid var(--masa); border-radius: 10px; background: none; font-weight: 800; text-decoration: none; }
 
-/* Barra del pedido: aparece con el primer producto. */
-.orderbar { position: fixed; z-index: 3; inset: auto 0 0; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: white; box-shadow: 0 -2px 14px #660b1c24; animation: rise .2s ease-out; }
+/* El menú limita el recorrido de la barra y reserva su espacio al final. */
+.orderbar { position: sticky; z-index: 3; bottom: 0; margin-inline: calc(-1 * clamp(16px, 5vw, 40px)); padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: white; box-shadow: 0 -2px 14px #660b1c24; transition: opacity .15s ease-out; }
 #open { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 560px; min-height: 58px; margin: auto; padding: 6px 18px; border: 0; border-radius: 12px; background: var(--vino); color: white; text-align: left; line-height: 1.2; }
 #open b { display: block; font-size: 1.1rem; font-weight: 800; }
 #open small { color: #ffeeb0; }
 #subtotal { font: 400 1.5rem "Lilita One", sans-serif; color: var(--masa); }
-@keyframes rise { from { transform: translateY(100%); } }
+.orderbar.outside { visibility: hidden; opacity: 0; }
+.menu:has(.orderbar:not([hidden])) { padding-bottom: 0; }
 
 /* Pedido */
 .send small { display: block; line-height: 1.3; }
@@ -134,23 +138,36 @@ legend { padding: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
   #create-more span { display: none; }
 }
 @media (max-height: 520px) { .send, .dialog-head, .editor { position: static; } }
+@media (min-width: 560px) {
+  .visit { grid-template-columns: max-content minmax(0, 1fr); }
+  .visit :is(h2, p) { grid-column: 1 / -1; }
+}
 @media (min-width: 761px) {
   .section-head a { display: none; }
   h2 { font-size: 2.5rem; }
-  .hero { display: grid; grid-template-columns: 1fr 1fr; height: 330px; padding: 0; }
-  .hero-copy { justify-content: flex-end; gap: 28px; padding: 24px 32px 30px max(40px, calc(50vw - 520px)); justify-content: flex-start; }
-  .logo { width: clamp(190px, 18vw, 240px); }
-  .hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.2rem); }
-  .hero-photo { display: block; min-height: 0; }
-  .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .menu { padding-top: 44px; }
-  .tacos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
-  .tacos article { grid-template: "photo" auto "name" auto "price" auto "step" auto / 1fr; justify-items: center; align-content: start; row-gap: 4px; padding: 0; border: 0; text-align: center; }
-  .plate { width: 150px; height: 150px; }
-  .tacos .stepper { margin-top: 6px; }
-  .drinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
-  .visit { grid-template-columns: 1fr 1fr; gap: 60px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(260px, 29vw, 330px); padding: 0; }
+  .hero-copy { width: min(100%, 560px); justify-self: end; gap: clamp(14px, 2vw, 28px); padding: 24px 16px 30px clamp(16px, 3vw, 40px); }
+  .logo { width: 39%; }
+  .hero h1 { font-size: clamp(1.95rem, 3.45vw, 2.85rem); }
+  .hero-photo { position: absolute; inset: 0 0 0 auto; width: 50%; height: 100%; }
+  .menu { padding-top: 40px; }
+  .tacos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(10px, 1.6vw, 20px); margin-top: 18px; }
+  .tacos article { grid-template: "photo" auto "name" 1fr "price" auto "step" auto / minmax(0, 1fr); justify-items: center; row-gap: 4px; padding: 0; border: 0; text-align: center; }
+  .tacos .info { align-self: center; }
+  .plate { width: min(100%, 150px); height: auto; aspect-ratio: 1; }
+  .tacos .stepper { margin-top: 6px; gap: clamp(2px, .4vw, 4px); }
+  .drinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 36px); }
+  .js .variants { column-gap: 8px; }
 }
-@media (min-width: 761px) and (max-width: 900px) { .plate { width: 120px; height: 120px; } .drinks { grid-template-columns: 1fr 1fr; } .logo { width: 150px; } }
+@media (min-width: 980px) {
+  .visit { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .visit :is(h2, p) { grid-column: 1; }
+  .visit .button { grid-row: 1 / 4; align-self: center; margin: 0; }
+  .visit #phone { grid-column: 2; }
+  .visit .button:last-child { grid-column: 3; }
+}
+@media (min-width: 1100px) {
+  .drinks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .stepper button { transition: transform .1s; } }
