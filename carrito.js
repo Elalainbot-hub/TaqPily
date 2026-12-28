@@ -250,7 +250,7 @@ const localClock = new Intl.DateTimeFormat('en-GB', {
 });
 const clockText = time => new Intl.DateTimeFormat('es-MX', {
   hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC'
-}).format(new Date('2000-01-01T' + time + ':00Z'));
+}).format(new Date('2000-01-01T' + time + ':00Z')).replace(/\s/g, '\u00a0');
 function hoursAt(date) {
   const now = localClock.format(date);
   const open = now >= schedule.start && now < schedule.end;
@@ -351,34 +351,6 @@ document.addEventListener('visibilitychange', updateHours);
 const bar = document.querySelector('.orderbar');
 refresh();
 
-// Sticky mantiene la barra dentro del menú. Al salir, ocultarla conserva su espacio.
-const cover = byId('inicio');
-const outside = new Set([cover]);
-const boundaries = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.intersectionRatio >= 0.95) outside.add(entry.target);
-    else outside.delete(entry.target);
-  }
-  bar.classList.toggle('outside', outside.size > 0);
-}, { threshold: 0.95 });
-boundaries.observe(cover);
-boundaries.observe(document.querySelector('footer'));
-
-// Si el menú cabe completo, Visítanos puede verse mientras se sigue pidiendo.
-// En ese caso el pie marca la salida, y sticky ya evita cubrir el contacto.
-const visit = byId('visitanos');
-const menu = byId('menu');
-function syncVisitBoundary() {
-  if (menu.offsetHeight > document.documentElement.clientHeight) {
-    boundaries.observe(visit);
-  } else {
-    boundaries.unobserve(visit);
-    outside.delete(visit);
-    bar.classList.toggle('outside', outside.size > 0);
-  }
-}
-new ResizeObserver(syncVisitBoundary).observe(menu);
-window.addEventListener('resize', syncVisitBoundary);
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--bar-height', bar.offsetHeight + 'px');
 }).observe(bar);

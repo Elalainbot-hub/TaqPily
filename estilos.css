@@ -25,14 +25,15 @@ small { font-size: .88rem; color: var(--suave); }
 .hero { position: relative; background: var(--masa); padding-bottom: 6px; }
 .hero::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% - 8px); height: 22px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Cpath d='M0 0H28V4L14 16 0 4z' fill='%23ffe97a'/%3E%3Cpath d='M-7 -2L0 4 14 16 28 4 35 -2' fill='none' stroke='%231f6b2d' stroke-width='8'/%3E%3Cpath d='M-7 -4L0 2 14 14 28 2 35 -4' fill='none' stroke='%23c1121f' stroke-width='5'/%3E%3C/svg%3E") repeat-x center top; }
-.hero-copy { display: flex; align-items: center; gap: 16px; padding: 14px clamp(16px, 5vw, 40px) 18px; }
-.logo { width: clamp(108px, 34vw, 148px); height: auto; flex: none; }
+.hero-copy { display: grid; grid-template: "logo title" auto "logo info" auto / auto minmax(0, 1fr); column-gap: 16px; row-gap: 6px; padding-block: 14px 18px; }
+.logo { grid-area: logo; align-self: center; width: clamp(108px, 34vw, 148px); height: auto; }
+.hero h1 { grid-area: title; align-self: end; }
+.hero-info { grid-area: info; }
 .hero h1 { font-size: clamp(1.65rem, 8.2vw, 2.4rem); color: var(--vino); }
-#hours-status { margin-top: 8px; font-weight: 800; line-height: 1.25; }
+#hours-status { font-weight: 800; line-height: 1.25; }
 .is-open { color: #17552a; }
 .is-closed { color: var(--vino); }
 .where { display: inline-block; padding-block: 11px; font-size: .95rem; font-weight: 700; }
-.hero-photo { display: block; width: 100%; height: clamp(110px, 32vw, 190px); object-fit: cover; }
 
 /* Menú */
 .menu { padding-block: 34px 36px; }
@@ -69,24 +70,20 @@ html:not(.js) .variants > :is(select, .name) { display: none; }
 #remove { margin-left: auto; padding-inline: 4px; color: var(--vino); text-decoration: underline; font-size: .92rem; }
 #create-more { padding-inline: 6px; color: var(--vino); }
 
-/* Ubicación, historia y pie */
-#visitanos, footer { background: var(--vino); color: #fff3bf; }
-.visit { display: grid; gap: 6px 16px; padding-block: 22px; }
+/* Pie */
+footer { background: var(--vino); color: #fff3bf; }
+.visit { display: grid; gap: 6px 16px; padding-block: 24px; }
 .visit h2 { color: var(--masa); font-size: 1.7rem; }
 .visit .button { justify-self: start; }
-.story { padding-block: 24px; }
-.story h2 { font-size: 1.7rem; margin-bottom: 8px; }
-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding-block: 14px; }
-footer small { color: inherit; }
+.visit small { margin-top: 12px; color: inherit; }
 .button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 6px; padding: 8px 16px; border: 2px solid var(--masa); border-radius: 10px; background: none; font-weight: 800; text-decoration: none; }
 
 /* El menú limita el recorrido de la barra y reserva su espacio al final. */
-.orderbar { position: sticky; z-index: 3; bottom: 0; margin-inline: calc(-1 * clamp(16px, 5vw, 40px)); padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: white; box-shadow: 0 -2px 14px #660b1c24; transition: opacity .15s ease-out; }
+.orderbar { position: sticky; z-index: 3; bottom: 0; margin-inline: calc(-1 * clamp(16px, 5vw, 40px)); padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: white; box-shadow: 0 -2px 14px #660b1c24; }
 #open { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 560px; min-height: 58px; margin: auto; padding: 6px 18px; border: 0; border-radius: 12px; background: var(--vino); color: white; text-align: left; line-height: 1.2; }
 #open b { display: block; font-size: 1.1rem; font-weight: 800; }
 #open small { color: #ffeeb0; }
 #subtotal { font: 400 1.5rem "Lilita One", sans-serif; color: var(--masa); }
-.orderbar.outside { visibility: hidden; opacity: 0; }
 .menu:has(.orderbar:not([hidden])) { padding-bottom: 0; }
 
 /* Pedido */
@@ -140,16 +137,15 @@ legend { padding: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
 @media (max-height: 520px) { .send, .dialog-head, .editor { position: static; } }
 @media (min-width: 560px) {
   .visit { grid-template-columns: max-content minmax(0, 1fr); }
-  .visit :is(h2, p) { grid-column: 1 / -1; }
+  .visit :is(h2, p, small) { grid-column: 1 / -1; }
 }
 @media (min-width: 761px) {
   .section-head a { display: none; }
   h2 { font-size: 2.5rem; }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(260px, 29vw, 330px); padding: 0; }
-  .hero-copy { width: min(100%, 560px); justify-self: end; gap: clamp(14px, 2vw, 28px); padding: 24px 16px 30px clamp(16px, 3vw, 40px); }
-  .logo { width: 39%; }
-  .hero h1 { font-size: clamp(1.95rem, 3.45vw, 2.85rem); }
-  .hero-photo { position: absolute; inset: 0 0 0 auto; width: 50%; height: 100%; }
+  .hero-copy { grid-template: "logo title info" auto / auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(20px, 3vw, 40px); padding-block: 18px 24px; }
+  .hero h1 { align-self: center; font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+  .orderbar { background: none; box-shadow: none; pointer-events: none; }
+  #open { pointer-events: auto; box-shadow: 0 4px 16px #660b1c59; }
   .menu { padding-top: 40px; }
   .tacos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(10px, 1.6vw, 20px); margin-top: 18px; }
   .tacos article { grid-template: "photo" auto "name" 1fr "price" auto "step" auto / minmax(0, 1fr); justify-items: center; row-gap: 4px; padding: 0; border: 0; text-align: center; }
@@ -164,7 +160,7 @@ legend { padding: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
   .visit :is(h2, p) { grid-column: 1; }
   .visit .button { grid-row: 1 / 4; align-self: center; margin: 0; }
   .visit #phone { grid-column: 2; }
-  .visit .button:last-child { grid-column: 3; }
+  .visit #phone + .button { grid-column: 3; }
 }
 @media (min-width: 1100px) {
   .drinks { grid-template-columns: repeat(3, minmax(0, 1fr)); }

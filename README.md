@@ -26,4 +26,4 @@ Los colores están al inicio de `estilos.css` y provienen del logotipo. Las tipo
 
 ## Imágenes
 
-`assets/logo.webp` se genera a partir de `logo.png`. La foto de portada solo se descarga en pantallas de 761 px o más. Las fotos del menú son ilustrativas; para usar propias, reemplaza los archivos indicados en el campo `foto` de cada taco y regenera el HTML. Conviene que sean cuadradas, de al menos 300 px y con el taco centrado, porque se muestran en círculo.
+`assets/logo.webp` se genera a partir de `logo.png`. Las fotos del menú son ilustrativas; para usar propias, reemplaza los archivos indicados en el campo `foto` de cada taco y regenera el HTML. Conviene que sean cuadradas, de al menos 300 px y con el taco centrado, porque se muestran en círculo.
